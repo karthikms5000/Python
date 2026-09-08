@@ -25,7 +25,7 @@ def capitalize_sentence():
 
     except FileNotFoundError:
         print("Source file does not exist.")
-    except IOError:
+    except OSError:
         print("An error occurred while reading or writing the file.")
 
 
