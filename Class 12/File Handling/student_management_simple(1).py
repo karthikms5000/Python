@@ -1,8 +1,6 @@
 import os
 import pickle
 
-DATA_FILE = "student.dat"
-
 
 def insert_record():
     """Insert a new student record into the data file."""
@@ -16,7 +14,7 @@ def insert_record():
         "Marks": marks,
     }
 
-    with open(DATA_FILE, "ab") as file:
+    with open("student.dat", "ab") as file:
         pickle.dump(student_record, file)
 
     print("Record inserted successfully.\n")
@@ -24,11 +22,11 @@ def insert_record():
 
 def display_all_records():
     """Display all student records."""
-    if not os.path.exists(DATA_FILE):
+    if not os.path.exists("student.dat"):
         print("No records found.\n")
         return
 
-    with open(DATA_FILE, "rb") as file:
+    with open("student.dat", "rb") as file:
         print("\n----- Student Records -----")
 
         while True:
@@ -44,13 +42,13 @@ def display_all_records():
 
 def search_record_by_roll_number(roll_number):
     """Search for a student record by roll number."""
-    if not os.path.exists(DATA_FILE):
+    if not os.path.exists("student.dat"):
         print("No records found.\n")
         return
 
     record_found = False
 
-    with open(DATA_FILE, "rb") as file:
+    with open("student.dat", "rb") as file:
         while True:
             try:
                 student_record = pickle.load(file)
@@ -72,13 +70,13 @@ def search_record_by_roll_number(roll_number):
 
 def update_student_marks(roll_number, new_marks):
     """Update marks for the specified roll number."""
-    if not os.path.exists(DATA_FILE):
+    if not os.path.exists("student.dat"):
         print("No records found.\n")
         return
 
     student_records = []
 
-    with open(DATA_FILE, "rb") as file:
+    with open("student.dat", "rb") as file:
         while True:
             try:
                 student_records.append(pickle.load(file))
@@ -94,7 +92,7 @@ def update_student_marks(roll_number, new_marks):
             break
 
     if record_found:
-        with open(DATA_FILE, "wb") as file:
+        with open("student.dat", "wb") as file:
             for student_record in student_records:
                 pickle.dump(student_record, file)
 
@@ -105,13 +103,13 @@ def update_student_marks(roll_number, new_marks):
 
 def delete_record(roll_number):
     """Delete a student record by roll number."""
-    if not os.path.exists(DATA_FILE):
+    if not os.path.exists("student.dat"):
         print("No records found.\n")
         return
 
     student_records = []
 
-    with open(DATA_FILE, "rb") as file:
+    with open("student.dat", "rb") as file:
         while True:
             try:
                 student_records.append(pickle.load(file))
@@ -120,7 +118,7 @@ def delete_record(roll_number):
 
     record_found = False
 
-    with open(DATA_FILE, "wb") as file:
+    with open("student.dat", "wb") as file:
         for student_record in student_records:
             if student_record["Rollno"] == roll_number:
                 record_found = True
