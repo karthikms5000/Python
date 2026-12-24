@@ -1,15 +1,6 @@
-def reverse_string_with_stack(text: str) -> str:
-    """
-    Reverse a string using a stack.
-
-    Time Complexity: O(n)
-    Space Complexity: O(n)
-    """
-    if len(text) < 2:
-        return text
-
+def reverse_string_with_stack(text):
     char_stack = list(text)
-    reversed_chars: list[str] = []
+    reversed_chars = []
 
     while char_stack:
         reversed_chars.append(char_stack.pop())
@@ -17,13 +8,12 @@ def reverse_string_with_stack(text: str) -> str:
     return "".join(reversed_chars)
 
 
-def main() -> None:
-    original = "Python 3.14 Stack"
+def main():
+    original = input("Enter the string to be reversed : ")
     reversed_text = reverse_string_with_stack(original)
 
-    print(f"Original : {original}")
-    print(f"Reversed : {reversed_text}")
+    print("Original : ", original)
+    print("Reversed : ", reversed_text)
 
 
-if __name__ == "__main__":
-    main()
+main()
